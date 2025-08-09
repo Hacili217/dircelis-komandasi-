@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dirçəliş Komandası</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0f172a, #031025);
+      color: #e6eef8;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+   
+.hero-section {
+  background: linear-gradient(120deg, #06b6d4 0%, #8b5cf6 100%);
+  color: #fff;
+  padding: 80px 24px 80px 24px;
+  min-height: 420px;
+  text-align: center;
+  border-radius: 0 0 32px 32px;
+  box-shadow: 0 8px 32px #0003;
+  margin-bottom: 32px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+}
+    .hero-section h1 {
+      font-size: 2.6em;
+      margin: 0 0 12px 0;
+      letter-spacing: 2px;
+      font-weight: 700;
+      text-shadow: 0 2px 16px #0002;
+    }
+    .hero-section .desc {
+      font-size: 1.25em;
+      margin-bottom: 18px;
+      color: #e0e7ef;
+      font-weight: 500;
+    }
+    .hero-section .info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 18px;
+    }
+    .hero-section .info-item {
+      background: rgba(255,255,255,0.13);
+      border-radius: 14px;
+      padding: 18px 28px;
+      min-width: 180px;
+      font-size: 1.1em;
+      font-weight: 600;
+      box-shadow: 0 2px 12px #0002;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .hero-section .org {
+      margin-top: 10px;
+      font-size: 1em;
+      color: #ffe066;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    header {
+      padding: 18px 30px 0 30px;
+      background: none;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: none;
+      gap: 0;
+    }
+ .header-title {
+  font-size: 2.6em;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #8b5cf6;
+  text-shadow: 0 4px 24px #06b6d4aa, 0 2px 12px #0002;
+  text-align: center;
+  margin: 0 auto 18px auto;
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.letter-anim {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(0);
+  animation: letterIn 0.7s cubic-bezier(.68,-0.55,.27,1.55) forwards;
+}
+@keyframes letterIn {
+  0% {
+    opacity: 0;
+    transform: translateY(var(--fromY, 0)) translateX(var(--fromX, 0));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) translateX(0);
+  }
+}
+    .social-icons {
+      display: flex;
+      gap: 16px;
+      margin: 0 auto 16px auto;
+      justify-content: center;
+    }
+    .social-icons a {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      filter: invert(85%) sepia(2%) saturate(26%) hue-rotate(153deg) brightness(92%) contrast(89%);
+      transition: filter 0.3s ease;
+    }
+    .social-icons a:hover {
+      filter: invert(51%) sepia(95%) saturate(6350%) hue-rotate(163deg) brightness(96%) contrast(104%);
+    }
+    svg {
+      width: 32px;
+      height: 32px;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      margin-top: 18px;
+      justify-content: center;
+    }
+    nav button {
+      background: transparent;
+      border: 2px solid var(--accent1, #06b6d4);
+      color: #06b6d4;
+      font-weight: 600;
+      padding: 10px 28px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1.1em;
+      transition: background-color 0.3s, color 0.3s;
+    }
+    nav button.active,
+    nav button:hover {
+      background-color: #06b6d4;
+      color: #041023;
+    }
+    main {
+      flex-grow: 1;
+      padding: 30px;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      display: none;
+      animation: fadeIn 0.7s;
+    }
+    main.active { display: block; }
+    .members-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+  margin-top: 40px;
+  padding-bottom: 40px;
+}
+.card {
+  background: linear-gradient(135deg, #0b1220 70%, #06b6d4 120%);
+  border-radius: 18px;
+  box-shadow: 0 8px 32px #06b6d488, 0 2px 12px #0004;
+  padding: 28px 22px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s, background 0.3s;
+  min-width: 230px;
+  max-width: 270px;
+  position: relative;
+  border: 2px solid #8b5cf6;
+}
+.card:hover {
+  transform: translateY(-10px) scale(1.04) rotate(-1deg);
+  box-shadow: 0 16px 40px #8b5cf6aa, 0 2px 12px #0006;
+  background: linear-gradient(135deg, #06b6d4 60%, #8b5cf6 120%);
+}
+.avatar {
+  background: linear-gradient(135deg, #8b5cf6, #06b6d4 80%);
+  color: #fff;
+  font-weight: 900;
+  font-size: 32px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  box-shadow: 0 4px 16px #8b5cf6aa;
+  border: 3px solid #fff2;
+}
+.member-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #ffe066;
+  margin: 0;
+  text-align: center;
+}
+.member-role {
+  font-size: 14px;
+  color: #a1d6f9;
+  font-weight: 600;
+  text-align: center;
+}
+.member-region {
+  font-size: 13px;
+  font-style: italic;
+  color: #d6eaf7;
+  text-align: center;
+}
+    .member-desc {
+      font-size: 14px;
+      color: #d6eaf7;
+      line-height: 1.4;
+      flex-grow: 1;
+    }
+    .card.leader {
+      border: 2.5px solid #8b5cf6;
+      box-shadow: 0 0 18px #8b5cf6;
+    }
+    footer {
+      padding: 14px 30px;
+      background: rgba(6, 182, 212, 0.12);
+      text-align: center;
+      font-size: 13px;
+      color: #a8bcd7;
+      user-select:none;
+      margin-top: 40px;
+    }
+    .member-tooltip {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  background: #222e3e;
+  color: #ffe066;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  min-width: 180px;
+  max-width: 260px;
+  box-shadow: 0 4px 18px #0007;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.2s;
+}
+.card {
+  position: relative;
+}
+    @media (max-width: 700px) {
+      .hero-section { padding: 32px 8px 24px 8px; }
+      .hero-section h1 { font-size: 1.5em; }
+      .hero-section .info-item { min-width: 120px; padding: 10px 10px; font-size: 1em;}
+      main { padding: 10px; }
+      .members-grid { gap: 10px; }
+      .avatar { width: 48px; height: 48px; font-size: 18px; }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px);}
+      to { opacity: 1; transform: none;}
+    }
+    .card {
+  perspective: 1000px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front,
+.flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.flip-front {
+  z-index: 2;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: #041023;
+  color: #fff;
+  text-align: center;
+  box-shadow: inset 0 0 20px #06b6d4aa;
+}
+.card {
+  width: 270px;
+  height: 400px;
+  perspective: 1200px;
+  position: relative;
+  border: none;
+  background: none;
+}
+
+.card .flip-inner {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s ease;
+  transform-style: preserve-3d;
+  position: relative;
+}
+
+.card:hover .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-front, .flip-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 32px #06b6d488, 0 2px 12px #0004;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+.flip-front {
+  background: linear-gradient(135deg, #0b1220 70%, #06b6d4 120%);
+  color: #fff;
+  z-index: 2;
+  transform: rotateY(0deg);
+}
+.flip-back {
+  background: #1e293b;
+  color: #fff;
+  transform: rotateY(180deg);
+  overflow-y: auto;
+  text-align: center;
+}
+
+.flip-back h3 {
+  color: #ffe066;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.flip-back p {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #cde3f8;
+  margin: 0;
+}
+
+.flip-back .region {
+  margin-top: 16px;
+  font-size: 13px;
+  font-style: italic;
+  color: #a1d6f9;
+}
+.hero-quote {
+  font-style: italic;
+  color: #e0e7ef;
+  margin-top: 24px;
+  font-size: 1.2em;
+  opacity: 0.8;
+} 
+#membersMain {
+  position: relative;
+  overflow: hidden;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+    url('logo.jpg') center/cover no-repeat;
+  /* Gradient tam sahəni əhatə edəcək */
+}
+
+.members-grid {
+  position: relative;
+  z-index: 1; /* Kontent overlayin üstündə görünəcək */
+}
+
+/* Yazı oxunaqlılığını artırmaq üçün stil */
+.hero-title,
+.member-name,
+.member-role {
+  color: #fff;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.8);
+}
+#membersMain {
+  padding: 40px;
+  background: 
+    linear-gradient(135deg, #8b5cf6, #06b6d4);
+  border-radius: 24px;
+  margin: 20px auto;
+  max-width: 1200px;
+  box-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.members-grid {
+  background: rgba(10, 15, 25, 0.9);
+  border-radius: 16px;
+  padding: 30px;
+}
+.colorful-border {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.colorful-border::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  right: -10px;
+  bottom: -10px;
+  background: linear-gradient(45deg, #06b6d4, #8b5cf6, #f43f5e, #22c55e, #06b6d4);
+  background-size: 500% 500%;
+  animation: borderAnimation 10s ease infinite;
+  z-index: -1;
+  filter: blur(20px);
+  opacity: 0.6;
+  border-radius: 20px;
+}
+
+@keyframes borderAnimation {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+#membersMain {
+  border: 8px solid transparent;
+  border-image: linear-gradient(135deg, #06b6d4, #8b5cf6, #f43f5e);
+  border-image-slice: 1;
+  box-shadow: 0 0 20px #8b5cf6aa, 0 0 40px #06b6d4aa;
+  border-radius: 16px;
+  background-color: rgba(15, 23, 42, 0.95);
+}
+.card {
+  background-image: url('logo.jpg'); /* Şəkilin yolunu yaz */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #fff;
+  position: relative;
+}
+
+
+  </style>
+</head>
+<body>
+<div style="display: flex; justify-content: center; gap: 100px; ">
+    <img style="height: 100px"  src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Az%C9%99rbaycan_Respublikas%C4%B1_G%C9%99ncl%C9%99r_v%C9%99_%C4%B0dman_Nazirliyinin_loqosu_%282022%29.svg/1920px-Az%C9%99rbaycan_Respublikas%C4%B1_G%C9%99ncl%C9%99r_v%C9%99_%C4%B0dman_Nazirliyinin_loqosu_%282022%29.svg.png" alt="Logo 2" style="height: 50px;">
+  <img src="teze.png" alt="Logo 1" style="height: 120px">
+
+</div>
+<div class="hero-section" id="heroSection" style="display: flex; justify-content: center; gap: 10px;">
+  <!-- Dövlət loqosu -->
+
+      
+  <h1>"Region Gənclərinin Liderlik Məktəbi III" Düşərgəsi</h1>
+  <div class="desc">
+   
+  </div>
+  <div class="info">
+    <div class="info-item">Başlama tarixi: <br><b>11 avqust 2025</b></div>
+    <div class="info-item">Bitmə tarixi: <br><b>17 avqust 2025</b></div>
+    <div class="info-item">Məkan: <br><b>Quba Olimpiya İdman Kompleksi</b></div>
+  </div>
+  <div class="org">Təşkilatçı: Gənclər və İdman Nazirliyi</div>
+</div>
+  <header>
+    <div class="header-title" id="animatedTitle"></div>
+    <div class="social-icons" aria-label="Sosial Şəbəkələr">
+      <a href="https://www.instagram.com/dircelis_komandasi?igsh=MW5udGV5dmdxaXEybA==" target="_blank" rel="noopener" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="#06b6d4"><path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2zm0 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5a3.75 3.75 0 0 0 3.75-3.75v-8.5A3.75 3.75 0 0 0 16.25 4zm8.13 1.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0zM12 7a5 5 0 1 1 0 10a5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6a3 3 0 0 0 0-6z"/></svg>
+      </a>
+      <a href="https://www.facebook.com/profile.php?id=61578981184056" target="_blank" rel="noopener" title="Facebook">
+        <svg viewBox="0 0 24 24" fill="#06b6d4"><path d="M22 12a10 10 0 1 0-11.5 9.87v-7h-3v-3h3v-2c0-3 1.79-4.7 4.54-4.7 1.31 0 2.68.23 2.68.23v3h-1.5c-1.48 0-1.94.92-1.94 1.87v2.6h3.3l-.53 3h-2.77v7A10 10 0 0 0 22 12"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@dircelis_komandasi?_t=ZS-8yhYdtQ3HM7&_r=1" target="_blank" rel="noopener" title="TikTok">
+        <svg viewBox="0 0 24 24" fill="#06b6d4">    <path d="M12.5 2h3v3.5a5.5 5.5 0 0 0 5.5 5.5V14a9.5 9.5 0 1 1-9.5-9.5h1V8a3.5 3.5 0 1 0 3.5 3.5V2z"/>
+      </svg>
+      </a>
+    </div>
+  </header>
+   <blockquote class="hero-quote" style="text-align: center;">
+  “Gələcəyin liderləri bugünün qətiyyətli gəncləridir.”
+</blockquote>
+  <nav>
+    <button class="active" id="showMembersBtn">Komanda üzvlərimiz</button>
+  </nav>
+
+  <main id="membersMain">
+    <div class="members-grid" id="membersGrid"></div>
+  </main>
+
+  <footer>
+    Dirçəliş Komandası — 11 avqustdan 17 avqusta, Quba Olimpiya İdman Kompleksi
+  </footer>
+
+<script>
+  // Başlıq animasiyası
+  document.addEventListener("DOMContentLoaded", function() {
+    const title = "Dirçəliş Komandası";
+    const animatedTitle = document.getElementById('animatedTitle');
+    animatedTitle.innerHTML = "";
+
+    const directions = [
+      {x: '-80px', y: '0'},   // soldan
+      {x: '80px', y: '0'},    // sağdan
+      {x: '0', y: '-80px'},   // yuxarıdan
+      {x: '0', y: '80px'}     // aşağıdan
+    ];
+
+    for (let i = 0; i < title.length; i++) {
+      const span = document.createElement('span');
+      span.textContent = title[i] === " " ? "\u00A0" : title[i];
+      span.className = "letter-anim";
+      // Hər hərf üçün fərqli istiqamət
+      const dir = directions[i % directions.length];
+      span.style.setProperty('--fromX', dir.x);
+      span.style.setProperty('--fromY', dir.y);
+      span.style.animationDelay = (i * 0.07) + "s";
+      animatedTitle.appendChild(span);
+    }
+  });
+
+  // Üzvlər məlumatları
+  const members = [
+        {
+      name: "Nicat Qasımlı",
+      role: "Lider",
+      region: "Mingəçevir",
+      description: "Mən Qasımlı Nicat, 10.01.2006 tarixində Mingəçevir şəhərində dünyaya gəlmişəm.Mingəçevir Dövlət Universitetinin Energetika mühəndisliyi ixtisasının 3-cü kurs tələbəsiyəm.",
+      photo: "Nicat.jpeg"  // şəkil faylının adı və ya linki 
+    },
+    {
+      name: "Aişən Məmmədli",
+      role: "Üzv",
+      region: "Ağdam",
+      description: "Mən Məmmədli Aişən, 15.06.2007 tarixində Ağdam rayonunda dünyaya gəlmişəm. Qarabağ Universitetinin Riyaziyyat müəllimliyi ixtisasının 2-ci kurs tələbəsiyəm.",
+      photo: "Aisen.jpeg"
+    },
+    {
+      name: "Hacıəli Hacızadə",
+      role: "Üzv",
+      region: "Astara",
+      description: "Mən Hacızadə Hacıəli, 07.07.2006 tarixnde Astara rayonunda dünyaya gəlmişəm. Lənkəran Dövlət Universitetinin İnformasiya texnologiyaları ixtisasının 3-cü kurs tələbəsiyəm.",
+      photo: "Haciali.jpeg"
+      
+    },
+    {
+      name: "Kübra Əhmədova",
+      role: "Üzv",
+      region: "Salyan",
+      description: "Mən Əhmədova Kübra, 04.09.2005 tarixində Salyan şəhərində dünyaya gəlmişəm. Bakı Dövlət Universitetinin İnformasiya təhlükəsizliyi ixtisasının 4-cü kurs tələbəsiyəm",
+      photo: "Kubra.jpeg"
+    },
+    {
+      name: "Nicat Fərhadov",
+      role: "Üzv",
+      region: "Mingəçevir",
+      description: "Mən Fərhadov Nicat, 24.07.2007 tarixində Mingəçevir şəhərində dünyaya gəlmişəm. Azərbaycan Dövlət Neft və Sənaye Universitetində İnşaat mühəndisliyi ixtisasının 2-ci kurs tələbəsiyəm.",
+      photo: "nicattttt.jpeg"
+    },
+    {
+      name: "Xədicə Məmmədova",
+      role: "Üzv",
+      region: "Gəncə",
+      description: "Mən Məmmədova Xədicə, 12.09.2007 tarixində Gəncə şəhərində dünyaya gəlmişəm. Qarabağ Universitetinin İbtidai sinif müəllimliyi ixtisasının 2-ci kurs tələbəsiyəm.",
+       photo: "xedice.jpeg"
+    },
+    {
+      name: "Əli İsmayılzadə",
+      role: "Üzv",
+      region: "Sabirabad",
+      description: "Mən İsmayılzadə Əli, 04.04.2006 tarixində Sabirabad rayonunda dünyaya gəlmişəm.Azərbaycan Dövlət Aqrar Universitetinin İnformasiya texnologiyaları ixtisasının 3-cü kurs tələbəsiyəm .",
+      photo: "eli.jpeg"
+    },
+    {
+      name: "Arzu Çiraqi",
+      role: "Üzv",
+      region: "Balakən",
+      description: "Mən Arzu Çiraqi, 30.10.2007 tarixində Balakən şəhərində dünyaya gəlmişəm.Göyçay Dövlət İdarəetmə və Texnologiya Kollecinin Elektrik təchizatı ixtisasında təhsil alıram.",
+      photo: "arzu.jpeg"
+    },
+    {
+      name: "Əlövsət Məmmədov",
+      role: "Üzv",
+      region: "Zərdab",
+      description: "Mən Məmmədov Əlövsət, 17.07.2007 tarixində Zərdab rayonunda  dünyaya gəlmişəm.Ağdam Musiqi Kollecinin məzunuyam.",
+      photo: "eloset.jpeg"
+    },
+    {
+      name: "Dilguşə Sadıqova",
+      role: "Üzv",
+      region: "Ağdaş",
+      description: "Mən Sadıqova Dilguşə, 03.03.2005 tarixində Ağdaş şəhərində dünyaya gəlmişəm. Kamandan Oxatma İdman növü üzrə milli idmançıyam.",
+      photo: "dilguse.jpeg"
+    },
+    {
+      name: "Samir Hüseyinli",
+      role: "Üzv",
+      region: "Göyçay",
+      description: "Mən Hüseyinli Samir, 21.02.2006 tarixində Göyçay rayonunda dünyaya gəlmişəm. Azərbaycan Dövlət Aqrar Universitetinin Baytarlıq ixtisasının(tədris ingilis dilində) 2-ci kurs tələbəsiyəm.",
+      photo: "samir.jpeg"
+    },
+    {
+      name: "Aysun Bəndəliyeva",
+      role: "Üzv",
+      region: "Qazax",
+      description: "Mən Bəndəliyeva Aysun, 28.07.2006 tarixində Qazax rayonunda dünyaya gəlmişəm.Bakı Dövlət Universitetinin Qazax filialınən Psxilogiya ixtisasının 3-cü kurs tələbəsiyəm .",
+      photo: "aysun.jpeg"
+    },
+    {
+      name: "Eyyub Rzayev",
+      role: "Üzv",
+      region: "Bakı",
+      description: "Mən Rzayev Eyyub,06.11.2008 tarində Bakı şəhərində dünyaya gəlmişəm. Hal-hazırda ADA SCHOOL-un 11-ci sinif şagirdiyəm.",
+      photo: "eyyub.jpeg"
+    },
+    {
+      name: "Hürü Xəlilova",
+      role: "Üzv",
+      region: "Mingəçevir",
+      description: "Mən Xələlova Hürü, 11.06.2005 tarixində Naxçıvan Muxtar Respublikasında dünyaya gəlmişəm. Mingəçevir Tibb Kollecinin Tibb bacısı ixtisasını məzunuyam.",
+      photo: "huru.jpeg"
+    },
+    {
+      name: "Əli Musayev",
+      role: "Üzv",
+      region: "Goranboy",
+      description: "Mən Musayev Əli, 02.03.2009 tarixində Goranboy rayonunda dünyaya gəlmişəm.Gəncə Dövlət Universiteti nəzdində Regional kollecinin Kompüter sistemlərinin təmiri və servisi ixtisasının 2-ci kurs tələbəsiyəm.",
+      photo: "musayev.jpeg"
+   
+    },
+    {
+      name: "Nadir Əliyev",
+      role: "Üzv",
+      region: "Goranboy",
+      description: "Mən Əliyev Nadir, 16.10.2007 tarixində Goranboy rayonunda dünyaya gəlmişəm.Bərdə Dövlət İdarəetmə və Texnologiya kolleci Baytarlıq ixtisasının 3-cü kurs tələbəsiyəm.",
+      photo: "nadir.jpeg"
+    },
+    {
+      name: "Çimnaz Əsgərova ",
+      role: "Üzv",
+      region: "Gəncə",
+      description: "Mən Əsgərova Çimnaz, 17.07.2007 tarixində Gəncə şəhərində dünyaya gəlmişəm. Gəncə Dövlət Universiteti nəzdnində regional kollecin Mühasibat uçotu ixtisasının 3-cü kurs tələbəsiyəm.",
+      photo: "cimnaz.jpeg"
+    },
+    {
+      name: "Fərhad Abbaszadə",
+      role: "Üzv",
+      region: "Mingəçevir",
+      description: "Mən Abbaszadə Fərhad, 09.07.2010 tarixində Mingəçevir şəhərində dünyaya gəlmişəm. Turizm kollecinin 1-ci kurs tələbəsiyəm..",
+      photo: " ferhad.jpeg"
+    },
+    {
+      name: "Yusif Quliyev",
+      role: "Üzv",
+      region: "Bərdə",
+      description: "Mən Quliyev Yusif, 01.01.2005 tarixində Bərdə rayonunda dünyaya gəlmişəm. Bərdə Dövlət İdarəetmə və Texnologiya Kollecində Mühasibat uçotu ixtisası üzrə təhsil alıram.",
+      photo: "yusif.jpeg"
+    }
+  ];
+
+  const membersGrid = document.getElementById('membersGrid');
+  const mainSection = document.getElementById('membersMain');
+  const showMembersBtn = document.getElementById('showMembersBtn');
+  const heroSection = document.getElementById('heroSection');
+
+  // Ad-soyadın baş hərflərini alır
+  function getInitials(name) {
+    const parts = name.trim().split(' ');
+    if (parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
+function renderMembers() {
+  membersGrid.innerHTML = '';
+  members.forEach((member) => {
+    const card = document.createElement('div');
+    card.classList.add('card');
+    if (member.role.toLowerCase() === 'lider') card.classList.add('leader');
+
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="flip-front">
+          <div class="avatar">
+            ${member.photo ? `<img src="${member.photo}" alt="${member.name}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : getInitials(member.name)}
+          </div>
+          <h3 class="member-name">${member.name}</h3>
+          <div class="member-role">${member.role}</div>
+          <div class="member-region">Region: ${member.region}</div>
+        </div>
+        <div class="flip-back">
+          <h3>${member.name}</h3>
+          <p style="font-size: 14px; line-height: 1.4;">${member.description}</p>
+        </div>
+      </div>
+    `;
+
+
+
+    membersGrid.appendChild(card);
+  });
+}
+
+  
+
+  // İlk render üzvlər gizli, yalnız düymə ilə açılır
+  mainSection.classList.remove('active');
+  showMembersBtn.addEventListener('click', () => {
+    heroSection.style.display = "none";
+    mainSection.classList.add('active');
+        renderMembers();
+  });
+</script>
+
+</body>
+</html>
